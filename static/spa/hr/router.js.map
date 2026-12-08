@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["router.ts"],
+  "sourcesContent": ["// @ts-nocheck\nimport { MelodiRouter } from '/static/base/melodiJS/index.js';\n\nconst EmptyView = { template: '<div></div>' };\n\nexport const router = new MelodiRouter({\n  mode: 'hash',\n  routes: [\n    { path: '/', name: 'hr-root', component: EmptyView },\n    { path: '/employees', name: 'hr-employees', component: EmptyView },\n    { path: '/orgchart', name: 'hr-orgchart', component: EmptyView },\n    { path: '/contracts', name: 'hr-contracts', component: EmptyView },\n    { path: '/leaves', name: 'hr-leaves', component: EmptyView },\n    { path: '/attendance', name: 'hr-attendance', component: EmptyView },\n    { path: '/payroll', name: 'hr-payroll', component: EmptyView },\n    { path: '*', name: 'hr-fallback', component: EmptyView },\n  ],\n});\n"],
+  "mappings": "AACA,OAAS,gBAAAA,MAAoB,iCAE7B,MAAMC,EAAY,CAAE,SAAU,aAAc,EAE/BC,EAAS,IAAIF,EAAa,CACrC,KAAM,OACN,OAAQ,CACN,CAAE,KAAM,IAAK,KAAM,UAAW,UAAWC,CAAU,EACnD,CAAE,KAAM,aAAc,KAAM,eAAgB,UAAWA,CAAU,EACjE,CAAE,KAAM,YAAa,KAAM,cAAe,UAAWA,CAAU,EAC/D,CAAE,KAAM,aAAc,KAAM,eAAgB,UAAWA,CAAU,EACjE,CAAE,KAAM,UAAW,KAAM,YAAa,UAAWA,CAAU,EAC3D,CAAE,KAAM,cAAe,KAAM,gBAAiB,UAAWA,CAAU,EACnE,CAAE,KAAM,WAAY,KAAM,aAAc,UAAWA,CAAU,EAC7D,CAAE,KAAM,IAAK,KAAM,cAAe,UAAWA,CAAU,CACzD,CACF,CAAC",
+  "names": ["MelodiRouter", "EmptyView", "router"]
+}

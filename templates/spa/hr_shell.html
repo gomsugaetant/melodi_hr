@@ -1,0 +1,91 @@
+<link rel="stylesheet" href="{{ _url('static', {'module': 'melodi_hr', 'path': ['spa', 'hr', 'hr.css']}) }}">
+
+<div class="container-fluid py-3 px-3 px-md-4 melodi-hr-spa">
+  <script type="application/json" id="melodi-hr-i18n">{{ {
+    'title': t('hr.title', 'MELODI Ressources Humaines'),
+    'subtitle': t('hr.subtitle', 'Gestion des employés, organigramme, contrats, congés, pointage et paie.'),
+    'refresh': t('hr.refresh', 'Actualiser'),
+    'newEmployee': t('hr.new_employee', 'Nouvel employé'),
+    'tabEmployees': t('hr.tab_employees', 'Employés'),
+    'tabOrgchart': t('hr.tab_orgchart', 'Organigramme & Postes'),
+    'tabContracts': t('hr.tab_contracts', 'Contrats'),
+    'tabLeaves': t('hr.tab_leaves', 'Congés & Absences'),
+    'tabAttendance': t('hr.tab_attendance', 'Pointage'),
+    'tabPayroll': t('hr.tab_payroll', 'Paie & Bulletins'),
+    'kpiEmployees': t('hr.kpi_employees', 'Employés actifs'),
+    'kpiContracts': t('hr.kpi_contracts', 'Contrats actifs'),
+    'kpiPendingLeaves': t('hr.kpi_pending_leaves', 'Congés en attente'),
+    'kpiPresentToday': t('hr.kpi_present_today', 'Présents aujourd\'hui'),
+    'searchPlaceholder': t('hr.search_placeholder', 'Rechercher par nom, matricule, email...'),
+    'allDepartments': t('hr.all_departments', 'Tous les départements'),
+    'allStatuses': t('hr.all_statuses', 'Tous les statuts'),
+    'colEmployee': t('hr.col_employee', 'Employé'),
+    'colDepartment': t('hr.col_department', 'Département / Poste'),
+    'colContact': t('hr.col_contact', 'Coordonnées'),
+    'colStatus': t('hr.col_status', 'Statut'),
+    'colActions': t('hr.col_actions', 'Actions'),
+    'fieldFirstName': t('hr.field_first_name', 'Prénom'),
+    'fieldLastName': t('hr.field_last_name', 'Nom'),
+    'fieldEmail': t('hr.field_email', 'Email professionnel'),
+    'fieldPhone': t('hr.field_phone', 'Téléphone'),
+    'fieldDepartment': t('hr.field_department', 'Département'),
+    'fieldPosition': t('hr.field_position', 'Poste'),
+    'fieldManager': t('hr.field_manager', 'Manager'),
+    'fieldHireDate': t('hr.field_hire_date', 'Date d\'embauche'),
+    'fieldStatus': t('hr.field_status', 'Statut'),
+    'fieldEmploymentType': t('hr.field_employment_type', 'Type d\'emploi'),
+    'deptNew': t('hr.dept_new', 'Nouveau département'),
+    'posNew': t('hr.pos_new', 'Nouveau poste'),
+    'contractNew': t('hr.contract_new', 'Nouveau contrat'),
+    'fieldContractType': t('hr.field_contract_type', 'Type de contrat'),
+    'fieldBaseSalary': t('hr.field_base_salary', 'Salaire de base'),
+    'fieldCurrency': t('hr.field_currency', 'Devise'),
+    'fieldStartDate': t('hr.field_start_date', 'Date de début'),
+    'fieldEndDate': t('hr.field_end_date', 'Date de fin'),
+    'leaveNew': t('hr.leave_new', 'Nouvelle demande de congé'),
+    'leaveSeed': t('hr.leave_seed', 'Initialiser types standard'),
+    'fieldLeaveType': t('hr.field_leave_type', 'Type de congé'),
+    'fieldReason': t('hr.field_reason', 'Motif'),
+    'btnApprove': t('hr.btn_approve', 'Approuver'),
+    'btnReject': t('hr.btn_reject', 'Rejeter'),
+    'btnCheckin': t('hr.btn_checkin', 'Pointer Entrée (Check-in)'),
+    'btnCheckout': t('hr.btn_checkout', 'Pointer Sortie (Check-out)'),
+    'payrollNewRun': t('hr.payroll_new_run', 'Nouveau cycle de paie'),
+    'payrollGenerate': t('hr.payroll_generate', 'Générer les bulletins'),
+    'payrollValidate': t('hr.payroll_validate', 'Valider'),
+    'payrollPay': t('hr.payroll_pay', 'Marquer payé'),
+    'fieldName': t('hr.field_name', 'Libellé / Nom'),
+    'fieldCode': t('hr.field_code', 'Code'),
+    'btnSave': t('hr.btn_save', 'Enregistrer'),
+    'btnEdit': t('hr.btn_edit', 'Modifier'),
+    'btnDelete': t('hr.btn_delete', 'Supprimer'),
+    'btnCancel': t('hr.btn_cancel', 'Annuler'),
+    'emptyData': t('hr.empty_data', 'Aucune donnée disponible.'),
+    'savedSuccess': t('hr.saved_success', 'Enregistré avec succès.'),
+    'deletedSuccess': t('hr.deleted_success', 'Supprimé avec succès.'),
+    'confirmDelete': t('hr.confirm_delete', 'Confirmer la suppression définitive ?')
+  } | tojson }}</script>
+
+  <div id="melodi-hr-app">
+    {# Squelette de chargement serveur (zéro FOUC avant hydratation MelodiJS) #}
+    <div class="ds-card p-3 p-md-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+          <div class="ds-skeleton-line mb-2" style="width: 240px; height: 28px;"></div>
+          <div class="ds-skeleton-line" style="width: 320px; height: 16px;"></div>
+        </div>
+        <div class="ds-skeleton-line" style="width: 160px; height: 40px;"></div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+        <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+      </div>
+      <div class="ds-skeleton-line mb-2" style="width: 100%; height: 48px;"></div>
+      <div class="ds-skeleton-line mb-2" style="width: 100%; height: 48px;"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="{{ _url('static', {'module': 'melodi_hr', 'path': ['spa', 'hr', 'app.js']}) }}"></script>

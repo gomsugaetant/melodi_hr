@@ -1,0 +1,13 @@
+{
+  "name": "melodi_hr",
+  "title": "MELODI Ressources Humaines (HR)",
+  "version": "1.0.0",
+  "description": "Suite RH autonome complète : employés, départements, postes & organigramme, contrats de travail, congés & absences, pointage & feuilles de présence, et paie de base.",
+  "author": "BYT3LAB",
+  "category": "hr",
+  "icon": "badge",
+  "depends": [
+    "base"
+  ],
+  "depends_python": []
+}
