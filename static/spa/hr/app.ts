@@ -741,15 +741,15 @@ function mountHRSpa() {
         this.$store.dispatch('fetchAll');
       },
     },
-    hooks: {
-      mounted() {
-        this.syncFromHash();
-        window.addEventListener('hashchange', () => this.syncFromHash());
-      },
+    mounted() {
+      this.syncFromHash();
+      window.addEventListener('hashchange', () => this.syncFromHash());
     },
   });
 
-  app.mount(host);
+  app.use(store);
+  app.use(router);
+  app.mount('#melodi-hr-app');
 }
 
 if (document.readyState === 'loading') {
